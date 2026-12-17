@@ -1,5 +1,8 @@
 # ghostrows
 
+[![ci](https://github.com/LamarJacky/ghostrows/actions/workflows/ci.yml/badge.svg)](https://github.com/LamarJacky/ghostrows/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Prove which paginated queries in your codebase can silently drop or duplicate rows across pages.**
 
 Every database engine (PostgreSQL, MySQL, SQLite) makes the same guarantee: if an `ORDER BY` clause has ties — or is missing — the engine may return tied rows in **any physical order**, and that order can shift between Page 1 and Page 2 (after an `UPDATE`, MVCC heap movement, parallel seq scan, or read-replica switch).
@@ -56,9 +59,9 @@ Tested out of the box across 6 production repositories (480+ schema models):
 ## Install
 
 ```bash
-pip install ghostrows
-# or run anywhere without installing:
-pipx run ghostrows
+pip install git+https://github.com/LamarJacky/ghostrows.git
+# or run on any repo without installing:
+pipx run --spec git+https://github.com/LamarJacky/ghostrows.git ghostrows
 ```
 
 ## Usage
