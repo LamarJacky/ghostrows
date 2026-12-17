@@ -1,0 +1,7 @@
+- id: ghostrows
+  name: ghostrows
+  description: Prove paginated queries cannot silently drop or duplicate rows across pages
+  entry: ghostrows
+  language: python
+  pass_filenames: false
+  always_run: true
